@@ -1,0 +1,72 @@
+create database auto_1
+go
+use auto_1
+go
+begin transaction
+begin try
+create table cars (car_ID int primary key,
+model varchar(40),
+producer varchar(40),
+[year] int,
+price decimal(10,2)
+)
+create table customers(customer_id int primary key,
+fname varchar(50),
+lname varchar(50),
+phone nchar(9),
+adress varchar(60)
+)
+create table sales(sales_id int primary key,
+car_id int foreign key references cars(car_ID),
+customer_id int foreign key references customers(customer_id),
+date_of_sale date,
+price decimal(10,2)
+)
+
+commit transaction
+print 'wow'
+end try
+begin catch
+rollback transaction
+print 'error'
+end catch
+
+begin transaction
+begin try
+insert into cars
+values (1234,'fiesta','ford',2013,11111111.00),
+       (1235,'camaro','chevrolet',2016,11111122.00),
+	   (1236,'720s','mclaren',2019,1111133.00),
+	   (1234,'m3','bmw',2013,11111111.00)
+
+insert into customers
+values (11223,'levan','khocholava',599111213,'fsavelas 50'),
+       (12334,'veronica','gigauri',599111214,'avlabari'),
+	   (13445,'guga','gularidze',599111219,'weretelis 35')
+
+insert into sales
+values (77777,1234,12334,'23-01-2026'),
+       (55555,1235,11223,'20-01-2026')
+
+commit transaction 
+print 'gud'
+end try 
+begin catch 
+rollback transaction
+print 'hope it works'
+end catch
+
+
+begin transaction 
+begin try
+drop table sales 
+drop table customers 
+drop table cars
+
+commit transaction
+print 'deleted'
+end try 
+begin catch
+rollback transaction
+print 'perhaps error'
+end catch
